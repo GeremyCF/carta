@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Stefany</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="diseño.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="tulip-line" viewBox="0 0 64 64">
+    <path d="M32 30 C 20 30 16 18 20 8 C 24 14 28 16 32 16 C 36 16 40 14 44 8 C 48 18 44 30 32 30 Z" fill="none" stroke="#c97b98" stroke-width="2"/>
+    <path d="M32 30 L32 56" fill="none" stroke="#8a9b6e" stroke-width="2"/>
+    <path d="M32 40 C 26 40 22 44 22 48" fill="none" stroke="#8a9b6e" stroke-width="1.6"/>
+  </symbol>
+</svg>
+
+<div class="eyebrow">Para stefy</div>
+<h1 class="title">una carta, sin motivo</h1>
+<div class="subtitle">solo porque sí</div>
+
+<div class="frame-wrap">
+  <svg class="corner-tulip tl" viewBox="0 0 64 64"><use href="#tulip-line"/></svg>
+  <div class="polaroid">
+    <img src="./img/foto_cine.jpeg" alt="foto_cine">
+    <div class="cap">tu mano y la mía, un recuerdo de nuestra vida.</div>
+  </div>
+  <svg class="corner-tulip br" viewBox="0 0 64 64"><use href="#tulip-line"/></svg>
+</div>
+
+<div class="letter-section">
+  <div class="letter-card" id="letterCard">
+    <div class="letter-rule"></div>
+    <div class="letter-body">
+      <p>Stefany, esta es una carta como puedes ver con detalles que hice al pensar en ti, la fotos, la decoracion, tu color que mas te parece tierno, tu flor, cada detalles me hace recordar a ti.</p>
+      <p>Este dia fue lindo, un recuerdo en el pudimos disfrutar una pelicula con tranquilidad, mientras nos reiamos juntos, abrazados con calma, mientras disfrutamos la funcion te veias hermosa como siempre. <em>Te amo </em>: haces que lo simple se sienta enorme.</p>
+      <p>Quiero que sepas que no comenzare a tener dudas ni tampoco pensamientos te esperare. Tratare de sorprederte con algo nuevo el que sientas mi cariño en la manera que tu lo expresas con un detalle con tu manera de amar tan lindo, tal vez no sea el más romantico. Pero si sere el chico que te amara incodicionalmente...</p>
+      <p>Gracias por tu hermosa sonrisa, por tu paciencia conmigo, por elegir quedarte incluso en los días en que no soy el mejor. Gracias por hacerme parte de tu tiempo, de tus momentos importantes de tu vida, de darme la oportunidad de aprender a amar.</p>
+      <p>Esta pequeña web es solo eso: un lugar para decirte que te quiero, sin ocasión especial, sin excusa, solo porque hoy tenía ganas de que lo supieras una vez más que siempre estare para ti.</p>
+    </div>
+    <div class="signature">
+      <div class="who">Geremy</div>
+      <div class="date">con todo mi bobosito</div>
+    </div>
+  </div>
+
+  <div class="bloom-wrap" id="bloomWrap">
+    <svg viewBox="0 0 120 150">
+      <path class="bloom-fill" d="M60 55 C 38 55 30 32 38 12 C 46 24 53 28 60 28 C 67 28 74 24 82 12 C 90 32 82 55 60 55 Z"/>
+      <path class="bloom-path" d="M60 55 C 38 55 30 32 38 12 C 46 24 53 28 60 28 C 67 28 74 24 82 12 C 90 32 82 55 60 55 Z"/>
+      <path class="bloom-path stem" d="M60 55 L60 130 M60 90 C 48 90 42 98 42 106 M60 78 C 72 78 78 84 78 92"/>
+    </svg>
+  </div>
+
+  <div class="closing-note" id="closingNote">para la persona que hace que todo por mi, incluso una noche cualquiera de cine, se sienta como un recuerdo que quiero guardar para siempre.</div>
+</div>
+
+<script>
+  const observerOptions = { threshold: 0.25 };
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('reveal');
+        if (entry.target.id === 'bloomWrap') entry.target.classList.add('play');
+        io.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+
+  ['letterCard','bloomWrap','closingNote'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) io.observe(el);
+  });
+</script>
+
+</body>
+</html>
